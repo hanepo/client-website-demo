@@ -102,7 +102,7 @@
 
   <footer class="bg-white border-t border-gray-200 mt-20">
     <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-gray-500">&copy; 2024 Emily Smith. All rights reserved.</p>
+      <p class="text-gray-500">&copy; 2025 Emily Smith. All rights reserved.</p>
       <p class="text-gray-400 text-sm mt-1">Freelance Graphic Designer | Logo Design • Branding • Illustrations</p>
     </div>
   </footer>
@@ -115,7 +115,8 @@
         category: "Logo Design",
         description: "A sophisticated logo design for a luxury lifestyle brand, featuring clean geometry and premium aesthetics.",
         image: "assets/portfolio-1.jpg",
-        details: "Created a complete brand identity package including logo variations, color palette, and typography guidelines. The design emphasizes elegance and modernity while maintaining timeless appeal."
+        details: "Created a complete brand identity package including logo variations, color palette, and typography guidelines. The design emphasizes elegance and modernity while maintaining timeless appeal.",
+        projectPage: "logo.html"
       },
       {
         id: 2,
@@ -123,7 +124,8 @@
         category: "Branding",
         description: "Comprehensive branding solution including business cards, letterhead, and brand guidelines.",
         image: "assets/portfolio-2.jpg",
-        details: "Developed a cohesive brand identity from concept to completion. This project involved extensive research, multiple design iterations, and final delivery of all brand assets in various formats."
+        details: "Developed a cohesive brand identity from concept to completion. This project involved extensive research, multiple design iterations, and final delivery of all brand assets in various formats.",
+        projectPage: "branding.html"
       },
       {
         id: 3,
@@ -131,7 +133,8 @@
         category: "Illustration",
         description: "Hand-drawn botanical illustrations with intricate details and organic flowing lines.",
         image: "assets/portfolio-3.jpg",
-        details: "A series of detailed botanical illustrations created for a wellness brand. Each illustration was hand-drawn and then digitally refined to maintain the organic, authentic feel while ensuring scalability."
+        details: "A series of detailed botanical illustrations created for a wellness brand. Each illustration was hand-drawn and then digitally refined to maintain the organic, authentic feel while ensuring scalability.",
+        projectPage: "illustration.html"
       }
     ];
 
@@ -187,25 +190,25 @@
       if (!item) return;
 
       modalBody.innerHTML = `
-        <div class="aspect-square overflow-hidden rounded-xl">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover"/>
-        </div>
-        <div class="space-y-4">
-            <h2 class="text-2xl font-bold">${item.title}</h2>
-            <div>
-              <span class="text-sm font-medium text-orange-500 bg-orange-100 px-3 py-1 rounded-full">${item.category}</span>
-            </div>
-            <p class="text-gray-600 leading-relaxed">${item.details}</p>
-            <div class="pt-4">
-              <a href="#" class="bg-orange-500 text-white px-6 py-3 rounded-md font-semibold shadow hover:bg-orange-600 transition inline-flex items-center">
-                View Full Project <i class="fa fa-external-link-alt ml-2"></i>
-              </a>
-            </div>
-        </div>
-        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
-            <i class="fa fa-times text-2xl"></i>
-        </button>
-      `;
+      <div class="aspect-square overflow-hidden rounded-xl">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover"/>
+      </div>
+      <div class="space-y-4">
+          <h2 class="text-2xl font-bold">${item.title}</h2>
+          <div>
+            <span class="text-sm font-medium text-orange-500 bg-orange-100 px-3 py-1 rounded-full">${item.category}</span>
+          </div>
+          <p class="text-gray-600 leading-relaxed">${item.details}</p>
+          <div class="pt-4">
+            <a href="${item.projectPage}" class="bg-orange-500 text-white px-6 py-3 rounded-md font-semibold shadow hover:bg-orange-600 transition inline-flex items-center">
+              View Full Project <i class="fa fa-external-link-alt ml-2"></i>
+            </a>
+          </div>
+      </div>
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+          <i class="fa fa-times text-2xl"></i>
+      </button>
+    `;
       modal.style.display = "block";
     }
 
